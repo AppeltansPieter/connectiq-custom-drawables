@@ -1,0 +1,216 @@
+name: One-Click Release ToucanUi Barrel
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Bump type (used if version is left blank)"
+        required: false
+        default: "patch"
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      version:
+        description: "Optional explicit SemVer (e.g. 0.2.0); leave blank to auto-bump"
+        required: false
+        type: string
+      notes:
+        description: "Optional release summary (leave blank to auto-generate from commits)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Resolve next SemVer
+        id: version
+        run: |
+          python3 - <<'EOF'
+          import os, re, subprocess, xml.etree.ElementTree as ET
+
+          explicit = os.environ.get("INPUT_VERSION", "").strip()
+          bump = os.environ.get("INPUT_BUMP", "patch")
+
+          def parse_semver(v):
+              m = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)", v.strip())
+              return tuple(map(int, m.groups())) if m else None
+
+          if explicit:
+              parsed = parse_semver(explicit)
+              if not parsed:
+                  raise SystemExit(f"Invalid version: {explicit}")
+              major, minor, patch = parsed
+          else:
+              tags = subprocess.check_output(
+                  ["git", "tag", "--list", "v*", "--sort=-v:refname"],
+                  text=True,
+              ).splitlines()
+              base = None
+              for t in tags:
+                  base = parse_semver(t)
+                  if base:
+                      break
+              if not base:
+                  tree = ET.parse("manifest.xml")
+                  app = tree.getroot().find(".//{http://www.garmin.com/xml/connectiq}barrel")
+                  base = parse_semver(app.attrib.get("version", "0.0.0")) if app is not None else (0, 0, 0)
+              major, minor, patch = base or (0, 0, 0)
+              if bump == "major":
+                  major, minor, patch = major + 1, 0, 0
+              elif bump == "minor":
+                  minor, patch = minor + 1, 0
+              else:
+                  patch += 1
+
+          version = f"{major}.{minor}.{patch}"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"version={version}\n")
+              fh.write(f"tag=v{version}\n")
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_BUMP: ${{ inputs.bump }}
+
+      - name: Update version in manifest.xml
+        run: |
+          python3 - <<'EOF'
+          import os, xml.etree.ElementTree as ET
+
+          version = os.environ["RELEASE_VERSION"]
+          manifest_path = "manifest.xml"
+          ns = "http://www.garmin.com/xml/connectiq"
+          ET.register_namespace("iq", ns)
+          tree = ET.parse(manifest_path)
+          app = tree.getroot().find(f".//{{{ns}}}barrel")
+          if app is None:
+              raise SystemExit("Missing <iq:barrel> in manifest.xml")
+          app.set("version", version)
+          tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+
+      - name: Generate release notes & update README.md
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          MANUAL_NOTES: ${{ inputs.notes }}
+        run: |
+          python3 - <<'EOF'
+          import datetime, os, re, subprocess
+
+          version = os.environ["RELEASE_VERSION"]
+          manual = os.environ.get("MANUAL_NOTES", "").strip()
+          today = datetime.date.today().isoformat()
+
+          tags = subprocess.check_output(
+              ["git", "tag", "--list", "v*", "--sort=-v:refname"],
+              text=True,
+          ).splitlines()
+          prev_tag = tags[0] if tags else None
+
+          if manual:
+              bullets = f"- {manual}"
+          else:
+              rev_range = f"{prev_tag}..HEAD" if prev_tag else "HEAD"
+              log = subprocess.check_output(
+                  ["git", "log", rev_range, "--no-merges", "--pretty=format:- %s"],
+                  text=True,
+              ).strip()
+              bullets = log if log else "- Maintenance release"
+
+          entry = f"### {version} ({today})\n\n{bullets}\n\n"
+
+          readme_path = "README.md"
+          with open(readme_path, "r", encoding="utf-8") as fh:
+              content = fh.read()
+
+          pattern = re.compile(r"^(#{1,6}\s+Change\s+log\s*\n+)", re.IGNORECASE | re.MULTILINE)
+          match = pattern.search(content)
+          if not match:
+              raise SystemExit("Could not find a 'Change log' heading in README.md")
+
+          insert_at = match.end()
+          updated = content[:insert_at] + entry + content[insert_at:]
+
+          with open(readme_path, "w", encoding="utf-8") as fh:
+              fh.write(updated)
+
+          with open("RELEASE_NOTES.md", "w", encoding="utf-8") as fh:
+              fh.write(bullets + "\n")
+          EOF
+
+      - name: Build barrel & docs in Alpine Connect IQ container
+        env:
+          CIQ_ALPINE_IMAGE: ghcr.io/blackshadev/garmin-connectiq-tools:9.2.0
+          DEV_KEY_B64: ${{ secrets.GARMIN_DEV_KEY_B64 }}
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          KEY_PATH="$RUNNER_TEMP/developer_key.der"
+          echo "$DEV_KEY_B64" | base64 -d > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+
+          mkdir -p bin docs-artifact
+
+          docker run --rm \
+            --entrypoint /bin/sh \
+            -e HOME=/root \
+            -e RELEASE_VERSION=$RELEASE_VERSION \
+            -v "$GITHUB_WORKSPACE:/work" \
+            -v "$KEY_PATH:/tmp/developer_key.der:ro" \
+            -w /work \
+            "$CIQ_ALPINE_IMAGE" \
+            -c '
+              set -eu
+              java -Dfile.encoding=UTF-8 -Dapple.awt.UIElement=true \
+                  -classpath /connectiq/bin/monkeybrains.jar \
+                  com.garmin.monkeybrains.MonkeyBarrelEntry \
+                  -f monkey.jungle -o "bin/ToucanUi-$RELEASE_VERSION.barrel"
+              find source -type f -name '*.mc' -exec \
+                java -classpath /connectiq/bin/monkeybrains.jar \
+                  com.garmin.monkeybrains.SpeakNoEvil \
+                  -f /connectiq/bin/api.mir \
+                  -j monkey.jungle \
+                  -o docs-artifact/ \
+                  {} +
+            '
+
+          tar -czf "bin/ToucanUi-${RELEASE_VERSION}-docs.tar.gz" -C docs-artifact .
+          rm -f "$KEY_PATH"
+
+      - name: Commit manifest & README updates, tag, and push
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- manifest.xml README.md; then
+            git add manifest.xml README.md
+            git commit -m "chore(release): bump version to ${RELEASE_VERSION} and update changelog"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+          git tag -a "$RELEASE_TAG" -m "ToucanUi ${RELEASE_TAG}"
+          git push origin "$RELEASE_TAG"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: ToucanUi ${{ steps.version.outputs.tag }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            bin/ToucanUi-${{ steps.version.outputs.version }}.barrel
+            bin/ToucanUi-${{ steps.version.outputs.version }}-docs.tar.gz
