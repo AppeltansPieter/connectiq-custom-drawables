@@ -71,6 +71,10 @@ batteryGauge.setPercentage(64);
 
 ## Change log
 
+### 0.0.2 (2026-12-22)
+
+- Differentiate between Horizontal and Vertical Battery Gauge
+
 ### 0.0.1 (2026-12-22)
 
 - Add interactive battery gauge
