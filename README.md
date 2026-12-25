@@ -102,6 +102,10 @@ batteryGauge.setPercentage(64);
 
 ## Change log
 
+### 0.0.3 (2026-12-25)
+
+- Add ring gauge
+
 ### 0.0.2 (2026-12-22)
 
 - Differentiate between Horizontal and Vertical Battery Gauge

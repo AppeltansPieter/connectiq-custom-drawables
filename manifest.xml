@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
-    <iq:barrel id="02e9370f-8299-4c8c-9315-4146fabd06d3" module="ToucanUi" version="0.0.2" minApiLevel="3.0.0">
+    <iq:barrel id="02e9370f-8299-4c8c-9315-4146fabd06d3" module="ToucanUi" version="0.0.3" minApiLevel="3.0.0">
         <iq:products>
             <iq:product id="fr255" />
             <iq:product id="fr265" />
