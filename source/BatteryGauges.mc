@@ -37,19 +37,6 @@ module ToucanUi {
             return [[level1, color1], [level2, color2], [level3, color3]];
         }
 
-        function clampNumber(
-            value as Lang.Number,
-            minVal as Lang.Number,
-            maxVal as Lang.Number
-        ) as Lang.Number {
-            if (value < minVal) {
-                return minVal;
-            }
-            if (value > maxVal) {
-                return maxVal;
-            }
-            return value;
-        }
 
         class SimpleColorPicker {
             private var mLevels as Array<[Number, Number]>;
