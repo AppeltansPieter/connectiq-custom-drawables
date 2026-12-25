@@ -150,8 +150,12 @@ jobs:
           with open("RELEASE_NOTES.md", "w", encoding="utf-8") as fh:
               fh.write(bullets + "\n")
           EOF
-
-      - name: Build barrel & docs in Alpine Connect IQ container
+      - name: Build barrel
+        uses: './.github/actions/build-barrel'
+        with:
+          junglePath: './monkey.jungle'
+          outputPath: 'bin/ToucanUi-${{ steps.version.outputs.version }}.barrel'
+      - name: Build docs in Alpine Connect IQ container
         env:
           CIQ_ALPINE_IMAGE: ghcr.io/blackshadev/garmin-connectiq-tools:9.2.0
           DEV_KEY_B64: ${{ secrets.GARMIN_DEV_KEY_B64 }}
