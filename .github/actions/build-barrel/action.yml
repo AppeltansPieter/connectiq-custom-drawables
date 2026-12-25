@@ -1,0 +1,80 @@
+name: 'Build Garmin Connect IQ Barrel'
+description: 'Builds a Garmin Connect IQ Barrel'
+author: 'AppeltansPieter'
+
+inputs:
+  sdkVersion:
+    description: 'Connect IQ SDK version to use (e.g., 9.3.1, or latest)'
+    required: false
+    type: string
+    default: 'latest'
+  jungleFile:
+    description: 'Path to the monkey.jungle file (relative to workspace)'
+    required: true
+    type: string
+    default: './monkey.jungle'
+  outputPath:
+    description: 'Path where to store the barrel file (relative to workspace)'
+    required: true
+    type: string
+    default: './bin/Output.barrel'
+  optimizationLevel:
+    description: 'Optimization level [0=none, 1=basic, 2=fast optimizations, 3=slow optimizations] [p=optimize performance, z=optimize code space]'
+    required: false
+    type: string
+    default: '1'
+  release:
+    description: 'Strip debug information'
+    required: false
+    type: boolean
+    default: 'false'
+  typecheck:
+    description: 'Type check [0=off, 1=gradual, 2=informative, 3=strict]'
+    required: false
+    type: integer
+    default: 2
+  warn:
+    description: 'Show compiler warnings'
+    required: false
+    type: boolean
+    default: 'true'
+  additionalArgs:
+    description: 'Addition flags passed to barrelbuild'
+    required: false
+    type: string
+    default: ''
+
+runs:
+  using: 'composite'
+  steps:
+    - name: 'Run barrelbuild'
+      shell: bash
+      run: |
+        set -euo pipefail ABS_PATH
+        
+        IMAGE="ghcr.io/appeltanspieter/connectiq-container:${{ inputs.sdkVersion }}"
+        JUNGLE="${{ inputs.jungleFile }}"
+        OUTPUT="${{ inputs.outputPath}}"
+
+        mkdir -p "$(dirname "$OUTPUT")"
+
+        args=(-f "$JUNGLE" -o "$OUTPUT" -O ${{ inputs.optimizationLevel }} -l ${{ inputs.typecheck }})
+        
+        if [[ "${{ inputs.release }}" == "true" ]]; then
+          args+=(-r)
+        fi
+
+        if [[ "${{ inputs.warn }}" == "true" ]]; then
+          args+=(-w)
+        fi
+
+        if [[ -n "${{ inputs.additionalArgs }}" ]]; then
+          extra=(${{ inputs.additionalArgs }})
+          args+=("${extra[@]}")
+        fi
+
+        docker run --rm \
+          -v "${{ github.workspace }}:/work" \
+          -w /work \
+          "$IMAGE" \
+          barrelbuild "${args[@]}"
