@@ -100,6 +100,51 @@ batteryGauge.setPercentage(64);
  - `setValue(value as Numeric)`: set the current value.
  - `setTarget(value as Numeric)`: set the target value.
 
+ ### Clock hands
+`ToucanUi.ClockHands` — renders an analog clock with an hour and a minute mark.
+
+![Clock hands](./images/watchHands.png)
+
+| Option             | Type         | Default | Description |
+|--------------------|--------------|---------|-------------|
+| :identifier        | Lang.Object  | —       | Unique drawable identifier. |
+| :visible           | Lang.Boolean | `true`  | Whether the drawable is rendered. |
+| :centerX           | Lang.Numeric | —       | X coordinate of the clock center pivot in pixels. |
+| :centerY           | Lang.Numeric | —       | Y coordinate of the clock center pivot in pixels. |
+| :hour              | Lang.Number  | —       | Hour value used to position the hour hand. |
+| :hourLength        | Lang.Numeric | 60     | Length of the hour hand in pixels. |
+| :hourWidth         | Lang.Numeric | 10      | Stroke thickness of the hour hand in pixels. |
+| :hourColor         | Lang.Number  | `COLOR_DK_GRAY` | Color of the hour hand (RGB/hex). |
+| :minute            | Lang.Number  | —       | Minute value used to position the minute hand. |
+| :minuteLength      | Lang.Numeric | 100     | Length of the minute hand in pixels. |
+| :minuteWidth       | Lang.Numeric | 6       | Stroke thickness of the minute hand in pixels. |
+| :minuteColor       | Lang.Number  | `COLOR_LT_GRAY` | Color of the minute hand (RGB/hex). |
+| :centerRadius      | Lang.Numeric | 10      | Radius of the center pivot cap in pixels. |
+| :centerColor       | Lang.Number  | `COLOR_LT_GRAY` | Color of the center pivot cap (RGB/hex). |
+
+#### Functions
+- `setHour(value as Lang.Number)`: set the current hour
+- `setMinute(value as Lang.Number)`: set the current minute
+
+### Clock marks
+
+`ToucanUi.ClockMarks` — renders a tick-mark dial for an analog clock.
+
+![Clock marks](./images/clockMarks.png)
+
+| Option             | Type          | Default | Description |
+|--------------------|---------------|---------|-------------|
+| :identifier        | Lang.Object   | —       | Unique drawable identifier. |
+| :locX/locY         | Lang.Numeric? | 0/0     | Coordinate of the top-left corner. |
+| :visible           | Lang.Boolean  | true    | Whether the drawable is rendered. |
+| :radius            | Lang.Numeric  | —       | Radius of the dial in pixels. |
+| :majorLength       | Lang.Numeric? | —       | Length of major tick marks in pixels. |
+| :majorWidth        | Lang.Numeric? | —       | Stroke thickness of major tick marks in pixels. |
+| :majorColor        | Lang.Number?  | —       | Color of major tick marks (RGB/hex). |
+| :minorLength       | Lang.Numeric? | —       | Length of minor tick marks in pixels. |
+| :minorWidth        | Lang.Numeric? | —       | Stroke thickness of minor tick marks in pixels. |
+| :minorColor        | Lang.Number?  | —       | Color of minor tick marks (RGB/hex). |
+
 ## Change log
 
 ### 0.0.3 (2026-12-25)

@@ -1,4 +1,5 @@
 import Toybox.Lang;
+import Toybox.Math;
 
 module ToucanUi {
     module Internal {
@@ -14,6 +15,13 @@ module ToucanUi {
                 return maxVal;
             }
             return value;
+        }
+
+        function max(a as Lang.Numeric, b as Lang.Numeric) as Lang.Numeric {
+            if (Toybox.Math has :max) {
+                return Math.max(a, b);
+            }
+            return a > b ? a : b;
         }
     }
 }

@@ -37,7 +37,6 @@ module ToucanUi {
             return [[level1, color1], [level2, color2], [level3, color3]];
         }
 
-
         class SimpleColorPicker {
             private var mLevels as Array<[Number, Number]>;
 
@@ -93,7 +92,7 @@ module ToucanUi {
 
     //! A base class for drawing battery gauges.
     //! @since 0.0.2
-    class BaseBatteryGauge extends Toybox.WatchUi.Drawable {
+    class BaseBatteryGauge extends WatchUi.Drawable {
         private var mPercentage as Lang.Number = 0;
         private var mStrokeWidth as Lang.Number = 1;
         private var mRadius as Number = 0;

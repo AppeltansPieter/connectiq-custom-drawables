@@ -151,11 +151,10 @@ jobs:
               fh.write(bullets + "\n")
           EOF
       - name: Build barrel
-        uses: './.github/actions/build-barrel'
+        uses: 'AppeltansPieter/connectiq-build-barrel@v1'
         with:
           jungleFile: './monkey.jungle'
           outputPath: 'bin/ToucanUi-${{ steps.version.outputs.version }}.barrel'
-          sdkVersion: 9.3.1
       - name: Build docs in Alpine Connect IQ container
         env:
           CIQ_ALPINE_IMAGE: ghcr.io/blackshadev/garmin-connectiq-tools:9.2.0
