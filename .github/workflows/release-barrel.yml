@@ -155,55 +155,30 @@ jobs:
         with:
           jungleFile: './monkey.jungle'
           outputPath: 'bin/ToucanUi-${{ steps.version.outputs.version }}.barrel'
-      - name: Build docs in Alpine Connect IQ container
+      - name: Build docs
+        uses: 'AppeltansPieter/connectiq-build-docs@v1'
+        with:
+          jungleFile: './monkey.jungle'
+          sourceFolder: './source'
+          outputPath: './docs/'
+          additionalFindArgs: "-not -path './source/Internal' -not -path './source/Internal/*'"
+      - name: Zip the documentation
         env:
-          CIQ_ALPINE_IMAGE: ghcr.io/blackshadev/garmin-connectiq-tools:9.2.0
-          DEV_KEY_B64: ${{ secrets.GARMIN_DEV_KEY_B64 }}
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
-          KEY_PATH="$RUNNER_TEMP/developer_key.der"
-          echo "$DEV_KEY_B64" | base64 -d > "$KEY_PATH"
-          chmod 600 "$KEY_PATH"
+          tar -czf "bin/ToucanUi-${RELEASE_VERSION}-docs.tar.gz" -C docs .
 
-          mkdir -p bin docs-artifact
-
-          docker run --rm \
-            --entrypoint /bin/sh \
-            -e HOME=/root \
-            -e RELEASE_VERSION=$RELEASE_VERSION \
-            -v "$GITHUB_WORKSPACE:/work" \
-            -v "$KEY_PATH:/tmp/developer_key.der:ro" \
-            -w /work \
-            "$CIQ_ALPINE_IMAGE" \
-            -c '
-              set -eu
-              java -Dfile.encoding=UTF-8 -Dapple.awt.UIElement=true \
-                  -classpath /connectiq/bin/monkeybrains.jar \
-                  com.garmin.monkeybrains.MonkeyBarrelEntry \
-                  -f monkey.jungle -o "bin/ToucanUi-$RELEASE_VERSION.barrel"
-              find source -type f -name '*.mc' -exec \
-                java -classpath /connectiq/bin/monkeybrains.jar \
-                  com.garmin.monkeybrains.SpeakNoEvil \
-                  -f /connectiq/bin/api.mir \
-                  -j monkey.jungle \
-                  -o docs-artifact/ \
-                  {} +
-            '
-
-          tar -czf "bin/ToucanUi-${RELEASE_VERSION}-docs.tar.gz" -C docs-artifact .
-          rm -f "$KEY_PATH"
-
-      - name: Commit manifest & README updates, tag, and push
+      - name: Commit manifest, docs, and README updates, tag, and push
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.version }}
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- manifest.xml README.md; then
-            git add manifest.xml README.md
-            git commit -m "chore(release): bump version to ${RELEASE_VERSION} and update changelog"
+          if ! git diff --quiet -- manifest.xml README.md docs/*; then
+            git add manifest.xml README.md docs/*
+            git commit -m "chore(release): bump version to ${RELEASE_VERSION} and update docs + changelog"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
           git tag -a "$RELEASE_TAG" -m "ToucanUi ${RELEASE_TAG}"

@@ -145,6 +145,24 @@ batteryGauge.setPercentage(64);
 | :minorWidth        | Lang.Numeric? | —       | Stroke thickness of minor tick marks in pixels. |
 | :minorColor        | Lang.Number?  | —       | Color of minor tick marks (RGB/hex). |
 
+### Moon phase
+
+`ToucanUi.MoonPhase` — renders a specific moon phase.
+
+![Moon phase drawable](./images/moonPhase.png)
+
+| Option             | Type          | Default | Description |
+|--------------------|---------------|---------|-------------|
+| :identifier        | Lang.Object   | —       | Unique drawable identifier. |
+| :locX/:locY        | Lang.Numeric  | —       | Coordinate of the top-left corner. |
+| :visible           | Lang.Boolean  | true    | Whether the drawable is rendered. |
+| :radius            | Lang.Numeric  | —       | Radius of the moon in pixels. |
+| :hemisphere        | Hemisphere    | NORTHERN_HEMISPHERE | Observer hemisphere controlling illumination orientation. |
+| :phase             | Lang.Numeric  | 0f      | Normalized lunar phase in `[0.0, 1.0]`. |
+| :litColor          | Lang.Number   | `0xFFFFFF` | Color of the illuminated portion of the moon (RGB/hex). |
+| :darkColor         | Lang.Number   | `0x000000` | Color of the shadowed portion of the moon (RGB/hex). |
+| :contourColor      | Lang.Number   | `0xAAAAAA` |Color of the moon's outer border (RGB/hex). |
+
 ## Change log
 
 ### 0.0.4 (2026-12-27)
