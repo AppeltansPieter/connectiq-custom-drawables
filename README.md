@@ -165,6 +165,10 @@ batteryGauge.setPercentage(64);
 
 ## Change log
 
+### 0.0.5 (2026-12-29)
+
+- Add moon phase
+
 ### 0.0.4 (2026-12-27)
 
 - Add clock hands and marks

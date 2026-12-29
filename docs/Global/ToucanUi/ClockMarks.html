@@ -1,0 +1,1128 @@
+
+<!-- Header -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> $.ToucanUi.ClockMarks </title>
+
+    <link rel="stylesheet" href="../../css/style.css" type="text/css" charset="utf-8" />
+    <link rel="stylesheet" href="../../css/common.css" type="text/css" charset="utf-8" />
+
+    <script type="text/javascript" charset="utf-8">
+      pathId = "$.ToucanUi.ClockMarks";
+      relpath = '../../';
+    </script>
+    <script type="text/javascript" charset="utf-8" src="../../js/jquery.js"></script>
+    <script type="text/javascript" charset="utf-8" src="../../js/app.js"></script>
+ </head>
+
+ <body>
+<div class="nav_wrap">
+  <iframe id="nav" src="../../class_list.html"></iframe>
+  <div id="resizer"></div>
+</div>
+
+<div id="main" tabindex="-1">
+<iframe id="search_frame" src="../../class_list.html"></iframe>
+
+
+  <div id="content"><h1>Class: $.ToucanUi.ClockMarks</h1>
+
+  <!-- Inherits -->
+  <div class="box_info">
+    <dl>
+  <dt>Inherits:</dt>
+  <dd>
+    <span class="inheritName">WatchUi.Drawable</span>
+    <ul class="fullTree">
+      <li class="next">
+  <div class="inline">
+    WatchUi.Drawable
+  </div>
+</li>
+<li class="next">
+  <div class="inline">
+    <a href="../../Global/ToucanUi/ClockMarks.html">ToucanUi.ClockMarks</a>
+  </div>
+</li>
+    </ul>
+    <a href="#" class="inheritanceTree">show all</a>
+  </dd>
+</dl>
+  </div>
+
+<h2>Overview</h2>
+<!-- Overview -->
+
+
+
+
+
+
+<div class="tags">
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<h2>
+   Instance Method Summary
+   <small><a href="#" class="summary_toggle">collapse</a></small>
+</h2>
+<ul class="summary">
+<li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#draw-instance_function" title="draw (Instance Function)"><strong>draw</strong></a>(dc as Graphics.Dc)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Draw an object to the device context (Dc).
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#getMajorColor-instance_function" title="getMajorColor (Instance Function)"><strong>getMajorColor</strong></a>()    as Lang.Number
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Get the color of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#getMajorLength-instance_function" title="getMajorLength (Instance Function)"><strong>getMajorLength</strong></a>()    as Lang.Number
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Get the length of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#getMajorWidth-instance_function" title="getMajorWidth (Instance Function)"><strong>getMajorWidth</strong></a>()    as Lang.Number
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Get the width of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#getMinorColor-instance_function" title="getMinorColor (Instance Function)"><strong>getMinorColor</strong></a>()    as Lang.Number
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Get the color of the minor marks.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#getMinorLength-instance_function" title="getMinorLength (Instance Function)"><strong>getMinorLength</strong></a>()    as Lang.Number
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Get the length of the minor marks.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#getMinorWidth-instance_function" title="getMinorWidth (Instance Function)"><strong>getMinorWidth</strong></a>()    as Lang.Number
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Get the width of the minor marks.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#getRadius-instance_function" title="getRadius (Instance Function)"><strong>getRadius</strong></a>()    as Lang.Number
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Get the radius of the watch face to draw the marks on.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#initialize-instance_function" title="initialize (Instance Function)"><strong>initialize</strong></a>(options as { :identifier as Lang.Object, :locX as Lang.Numeric or <b>Null</b>, :locY as Lang.Numeric or <b>Null</b>, :visible as Lang.Boolean, :radius as Lang.Numeric, :majorLength as Lang.Numeric or <b>Null</b>, :majorWidth as Lang.Numeric or <b>Null</b>, :majorColor as Lang.Number or <b>Null</b>, :minorLength as Lang.Numeric or <b>Null</b>, :minorWidth as Lang.Numeric or <b>Null</b>, :minorColor as Lang.Number or <b>Null</b> })
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Initializes a tick-mark dial drawable with configurable major and minor ticks.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#setMajorColor-instance_function" title="setMajorColor (Instance Function)"><strong>setMajorColor</strong></a>(value as Lang.Number)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Set the color of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#setMajorLength-instance_function" title="setMajorLength (Instance Function)"><strong>setMajorLength</strong></a>(value as Lang.Number)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Set the length of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#setMajorWidth-instance_function" title="setMajorWidth (Instance Function)"><strong>setMajorWidth</strong></a>(value as Lang.Number)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Set the width of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#setMinorColor-instance_function" title="setMinorColor (Instance Function)"><strong>setMinorColor</strong></a>(value as Lang.Number)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Set the color of the minor marks.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#setMinorLength-instance_function" title="setMinorLength (Instance Function)"><strong>setMinorLength</strong></a>(value as Lang.Number)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Set the length of the minor marks.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#setMinorWidth-instance_function" title="setMinorWidth (Instance Function)"><strong>setMinorWidth</strong></a>(value as Lang.Number)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Set the width of the minor marks.
+</p>
+
+
+    </div>
+  </span>
+</li><li class="public">
+
+      <span class="summary_signature summary_signature_link">
+      <a href="#setRadius-instance_function" title="setRadius (Instance Function)"><strong>setRadius</strong></a>(value as Lang.Number)    as <b>Void</b>
+      </span>
+
+  <span class="summary_desc">
+    <div class="inline">
+<p>
+Set the radius of the watch face to draw the marks on.
+</p>
+
+
+    </div>
+  </span>
+</li>
+</ul>
+
+
+
+ <div id="instance_method_details" class="method_details_list">
+  <h2>Instance Method Details</h2>
+<div class="method_details details">
+  <h3 class="signature" id="draw-instance_function">
+    <strong>draw(dc as Graphics.Dc)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Draw an object to the device context (Dc)
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">dc</span>
+        &mdash;
+        <span class="type">(Dc)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Device context to draw on.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="getMajorColor-instance_function">
+    <strong>getMajorColor()</strong> <span class="type"> as Lang.Number</span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Get the color of the major marks (12h, 3h, 6h, 9h)
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+
+
+
+
+    <p class="tag_title">Returns:</p>
+    <ul class="return">
+      <li>
+  Number
+  &mdash;
+  <div class="inline">
+    <p>
+The color of the major marks.
+</p>
+
+
+  </div>
+</li>
+    </ul>
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="getMajorLength-instance_function">
+    <strong>getMajorLength()</strong> <span class="type"> as Lang.Number</span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Get the length of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+
+
+
+
+    <p class="tag_title">Returns:</p>
+    <ul class="return">
+      <li>
+  Number
+  &mdash;
+  <div class="inline">
+    <p>
+The length of the major marks in pixels.
+</p>
+
+
+  </div>
+</li>
+    </ul>
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="getMajorWidth-instance_function">
+    <strong>getMajorWidth()</strong> <span class="type"> as Lang.Number</span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Get the width of the major marks (12h, 3h, 6h, 9h)
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+
+
+
+
+    <p class="tag_title">Returns:</p>
+    <ul class="return">
+      <li>
+  Number
+  &mdash;
+  <div class="inline">
+    <p>
+The width of the major marks in pixels.
+</p>
+
+
+  </div>
+</li>
+    </ul>
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="getMinorColor-instance_function">
+    <strong>getMinorColor()</strong> <span class="type"> as Lang.Number</span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Get the color of the minor marks.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+
+
+
+
+    <p class="tag_title">Returns:</p>
+    <ul class="return">
+      <li>
+  Number
+  &mdash;
+  <div class="inline">
+    <p>
+The color of the minor marks.
+</p>
+
+
+  </div>
+</li>
+    </ul>
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="getMinorLength-instance_function">
+    <strong>getMinorLength()</strong> <span class="type"> as Lang.Number</span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Get the length of the minor marks.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+
+
+
+
+    <p class="tag_title">Returns:</p>
+    <ul class="return">
+      <li>
+  Number
+  &mdash;
+  <div class="inline">
+    <p>
+The length of the minor marks in pixels.
+</p>
+
+
+  </div>
+</li>
+    </ul>
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="getMinorWidth-instance_function">
+    <strong>getMinorWidth()</strong> <span class="type"> as Lang.Number</span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Get the width of the minor marks.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+
+
+
+
+    <p class="tag_title">Returns:</p>
+    <ul class="return">
+      <li>
+  Number
+  &mdash;
+  <div class="inline">
+    <p>
+The width of the minor marks in pixels.
+</p>
+
+
+  </div>
+</li>
+    </ul>
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="getRadius-instance_function">
+    <strong>getRadius()</strong> <span class="type"> as Lang.Number</span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Get the radius of the watch face to draw the marks on.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+
+
+
+
+    <p class="tag_title">Returns:</p>
+    <ul class="return">
+      <li>
+  Number
+  &mdash;
+  <div class="inline">
+    <p>
+The radius of the watch face in pixels.
+</p>
+
+
+  </div>
+</li>
+    </ul>
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="initialize-instance_function">
+    <strong>initialize(options as { :identifier as Lang.Object, :locX as Lang.Numeric or <b>Null</b>, :locY as Lang.Numeric or <b>Null</b>, :visible as Lang.Boolean, :radius as Lang.Numeric, :majorLength as Lang.Numeric or <b>Null</b>, :majorWidth as Lang.Numeric or <b>Null</b>, :majorColor as Lang.Number or <b>Null</b>, :minorLength as Lang.Numeric or <b>Null</b>, :minorWidth as Lang.Numeric or <b>Null</b>, :minorColor as Lang.Number or <b>Null</b> })</strong>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Initializes a tick-mark dial drawable with configurable major and minor ticks.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">options</span>
+        &mdash;
+        <div class="inline">
+<p>
+Configuration options passed from code or layout XML.
+</p>
+
+
+        </div>
+        <ul>
+        <li>
+        <span class="name">:identifier</span>
+        &mdash;
+        <span class="type">(Object)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Unique drawable identifier.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:locX</span>
+        &mdash;
+        <span class="type">(Numeric?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+X coordinate of the top-left corner; defaults to `0`.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:locY</span>
+        &mdash;
+        <span class="type">(Numeric?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Y coordinate of the top-left corner; defaults to `0`.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:visible</span>
+        &mdash;
+        <span class="type">(Boolean)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Whether the drawable is rendered.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:radius</span>
+        &mdash;
+        <span class="type">(Numeric)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Radius of the dial in pixels.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:majorLength</span>
+        &mdash;
+        <span class="type">(Numeric?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Length of major tick marks in pixels.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:majorWidth</span>
+        &mdash;
+        <span class="type">(Numeric?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Stroke thickness of major tick marks in pixels.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:majorColor</span>
+        &mdash;
+        <span class="type">(Number?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Color of major tick marks (RGB/hex).
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:minorLength</span>
+        &mdash;
+        <span class="type">(Numeric?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Length of minor tick marks in pixels.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:minorWidth</span>
+        &mdash;
+        <span class="type">(Numeric?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Stroke thickness of minor tick marks in pixels.
+</p>
+
+
+        </div>
+    </li><li>
+        <span class="name">:minorColor</span>
+        &mdash;
+        <span class="type">(Number?)</span>
+        &mdash;
+        <div class="inline">
+<p>
+Color of minor tick marks (RGB/hex).
+</p>
+
+
+        </div>
+    </li>
+        </ul>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+    <p class="tag_title">Throws:</p>
+    <ul class="throws">
+      <li>
+        <div class="inline">
+<p>
+Lang.InvalidOptionsException If `:radius` is not numeric or is less than `1`.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="setMajorColor-instance_function">
+    <strong>setMajorColor(value as Lang.Number)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Set the color of the major marks (12h, 3h, 6h, 9h)
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">value</span>
+        &mdash;
+        <span class="type">(Number)</span>
+        &mdash;
+        <div class="inline">
+<p>
+The color of the major marks.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="setMajorLength-instance_function">
+    <strong>setMajorLength(value as Lang.Number)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Set the length of the major marks (12h, 3h, 6h, 9h).
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">value</span>
+        &mdash;
+        <span class="type">(Number)</span>
+        &mdash;
+        <div class="inline">
+<p>
+The length of the major marks in pixels.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="setMajorWidth-instance_function">
+    <strong>setMajorWidth(value as Lang.Number)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Set the width of the major marks (12h, 3h, 6h, 9h)
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">value</span>
+        &mdash;
+        <span class="type">(Number)</span>
+        &mdash;
+        <div class="inline">
+<p>
+The width of the major marks in pixels.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="setMinorColor-instance_function">
+    <strong>setMinorColor(value as Lang.Number)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Set the color of the minor marks.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">value</span>
+        &mdash;
+        <span class="type">(Number)</span>
+        &mdash;
+        <div class="inline">
+<p>
+The color of the minor marks.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="setMinorLength-instance_function">
+    <strong>setMinorLength(value as Lang.Number)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Set the length of the minor marks.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">value</span>
+        &mdash;
+        <span class="type">(Number)</span>
+        &mdash;
+        <div class="inline">
+<p>
+The length of the minor marks in pixels.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="setMinorWidth-instance_function">
+    <strong>setMinorWidth(value as Lang.Number)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Set the width of the minor marks.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">value</span>
+        &mdash;
+        <span class="type">(Number)</span>
+        &mdash;
+        <div class="inline">
+<p>
+The width of the minor marks in pixels.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div><div class="method_details details">
+  <h3 class="signature" id="setRadius-instance_function">
+    <strong>setRadius(value as Lang.Number)</strong> <span class="type"> as <b>Void</b></span>
+  </h3>
+
+  <div class="docstring">
+    <div class="discussion">
+      <p>
+Set the radius of the watch face to draw the marks on.
+</p>
+
+
+    </div>
+  </div>
+
+  <div class="tags">
+    <p class="tag_title">Parameters:</p>
+    <ul class="param">
+      <li>
+        <span class="name">value</span>
+        &mdash;
+        <span class="type">(Number)</span>
+        &mdash;
+        <div class="inline">
+<p>
+The radius of the watch face in pixels.
+</p>
+
+
+        </div>
+    </li>
+    </ul>
+
+
+
+
+
+
+
+
+  </div>
+</div>
+</div>
+</div>
+
+<hr/>
+
+<p class="signature">
+Generated Dec 29, 2026, 7:34:25 PM
+</p>
+
+</body>
