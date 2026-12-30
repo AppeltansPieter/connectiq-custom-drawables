@@ -23,6 +23,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
   release:
@@ -176,8 +178,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- manifest.xml README.md docs/*; then
-            git add manifest.xml README.md docs/*
+          if ! git diff --quiet -- manifest.xml README.md; then
+            git add manifest.xml README.md
             git commit -m "chore(release): bump version to ${RELEASE_VERSION} and update docs + changelog"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
@@ -193,3 +195,12 @@ jobs:
           files: |
             bin/ToucanUi-${{ steps.version.outputs.version }}.barrel
             bin/ToucanUi-${{ steps.version.outputs.version }}-docs.tar.gz
+
+      - name: Upload docs artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: "./docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
