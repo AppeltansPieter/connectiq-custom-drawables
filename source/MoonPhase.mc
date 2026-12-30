@@ -170,7 +170,7 @@ module ToucanUi {
             return mContourColor;
         }
 
-        //! Draw the moon phase drawable to the device context (Dc)
+        //! Draw the moon phase drawable to the device context (Dc).
         //!
         //! @param dc [Graphics.Dc] Device context to draw on.
         public function draw(dc as Graphics.Dc) as Void {
@@ -191,11 +191,11 @@ module ToucanUi {
 
             dc.setColor(getLitColor(), Graphics.COLOR_TRANSPARENT);
 
-            // 2. Draw half circle
+            // 3. Draw half circle
             dc.setPenWidth(r);
             dc.drawArc(cx, cy, r / 2, side, 90, 270);
 
-            // 3. Terminator ellipse
+            // 4. Terminator ellipse
             var p = (Math.cos(phase * Math.PI * 2) * r).abs();                       // terminator width
             var col = phase < 0.25 || phase > 0.75 ? getDarkColor() : getLitColor(); // terminator removes/adds
             dc.setColor(col, Graphics.COLOR_TRANSPARENT);
