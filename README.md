@@ -165,6 +165,10 @@ batteryGauge.setPercentage(64);
 
 ## Change log
 
+### 0.0.6 (2026-12-30)
+
+- Add temperature gauge
+
 ### 0.0.5 (2026-12-29)
 
 - Add moon phase
